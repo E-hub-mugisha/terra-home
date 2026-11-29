@@ -137,6 +137,7 @@
         </div>
     </section>
 
-    <div class="pt-5"></div>
+    @include('partials.partners')
+
     @include('partials.cta')
 @endsection

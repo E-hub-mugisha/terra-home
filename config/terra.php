@@ -102,6 +102,21 @@ return [
         ],
     ],
 
+    /*
+    | Partner logos shown in the "Our partners" strip.
+    | Put logo files in public/images/partners/ (SVG or transparent PNG work best),
+    | and set 'url' to link the logo, or null for no link.
+    | The entries below are PLACEHOLDERS — replace them with real partners.
+    */
+    'partners' => [
+        ['name' => 'Partner 01', 'logo' => 'images/partners/partner-1.svg', 'url' => null],
+        ['name' => 'Partner 02', 'logo' => 'images/partners/partner-2.svg', 'url' => null],
+        ['name' => 'Partner 03', 'logo' => 'images/partners/partner-3.svg', 'url' => null],
+        ['name' => 'Partner 04', 'logo' => 'images/partners/partner-4.svg', 'url' => null],
+        ['name' => 'Partner 05', 'logo' => 'images/partners/partner-5.svg', 'url' => null],
+        ['name' => 'Partner 06', 'logo' => 'images/partners/partner-6.svg', 'url' => null],
+    ],
+
     'why' => [
         ['icon' => 'bi-patch-check', 'title' => 'Verified by our team', 'text' => 'Listings and professional profiles are reviewed before they go live.'],
         ['icon' => 'bi-geo-alt', 'title' => 'Nationwide reach', 'text' => "Opportunities across Rwanda's 30 districts."],

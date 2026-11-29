@@ -110,6 +110,9 @@
     {{-- ============ STATS ============ --}}
     @include('partials.stats-band', ['stats' => config('terra.stats')])
 
+    {{-- ============ PARTNERS ============ --}}
+    @include('partials.partners', ['class' => 'pb-0'])
+
     {{-- ============ HOW IT WORKS ============ --}}
     <section class="section" id="how">
         <div class="container">
