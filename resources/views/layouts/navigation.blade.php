@@ -15,6 +15,11 @@
                 <li class="nav-item">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">{{ __('Dashboard') }}</x-nav-link>
                 </li>
+                @if (Auth::user()->is_admin)
+                    <li class="nav-item">
+                        <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')"><i class="bi bi-speedometer2 me-1"></i>{{ __('Admin') }}</x-nav-link>
+                    </li>
+                @endif
                 <li class="nav-item"><a class="nav-link" href="{{ $links['marketplace'] }}">Marketplace</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ $links['rent'] }}">Rent</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ $links['brokerage'] }}">Brokerage</a></li>

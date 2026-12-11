@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'About us')
-@section('description', "Learn about Terra, Rwanda's trusted real estate partner: our story, mission, vision and the team behind the platform.")
+@section('description', "Learn about Terra, Rwanda's trusted real estate partner: our story, mission and vision.")
 
 @section('content')
     @php($about = config('terra.about'))
@@ -106,30 +106,6 @@
                             <span class="icon-soft lg"><i class="bi {{ $item['icon'] }}"></i></span>
                             <h3 class="fs-6">{{ $item['title'] }}</h3>
                             <p>{{ $item['text'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ============ TEAM ============ --}}
-    <section class="section bg-surface">
-        <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 640px" data-reveal>
-                <p class="eyebrow">Our people</p>
-                <h2 class="section-title">The team behind Terra</h2>
-                <p class="text-body-secondary small mb-0">A Kigali-based team of property, operations and technology professionals.</p>
-            </div>
-            <div class="row g-3 justify-content-center">
-                @foreach ($about['team'] as $member)
-                    @php($initials = collect(explode(' ', $member['name']))->map(fn ($p) => mb_substr($p, 0, 1))->take(2)->implode(''))
-                    <div class="col-sm-6 col-md-4 col-xl" data-reveal>
-                        <div class="team-card">
-                            <div class="avatar">{{ $initials }}</div>
-                            <h3>{{ $member['name'] }}</h3>
-                            <p class="small text-orange fw-medium mb-1">{{ $member['role'] }}</p>
-                            <p class="small text-body-secondary mb-0">{{ $member['department'] }}</p>
                         </div>
                     </div>
                 @endforeach

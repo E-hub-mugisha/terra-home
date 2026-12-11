@@ -6,7 +6,7 @@
 @section('content')
     @php
         $categories = config('terra.faq_categories');
-        $grouped = collect(config('terra.faqs'))->groupBy('category');
+        $grouped = $faqs->groupBy('category');
         $contact = config('terra.contact');
     @endphp
 

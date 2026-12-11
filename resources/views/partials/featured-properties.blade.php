@@ -1,17 +1,13 @@
 {{-- Live listings from the marketplace API. Hidden entirely when there is nothing to show. --}}
 @if (! empty($featured))
-    <section class="section pt-4" id="featured">
+    <section class="section pt-0" id="featured">
         <div class="container">
-            <div class="row align-items-end g-3 mb-4" data-reveal>
-                <div class="col-md-8">
+            <div class="section-head" data-reveal>
+                <div>
                     <p class="eyebrow">Featured properties</p>
-                    <h2 class="section-title mb-0">Fresh from the Terra marketplace</h2>
+                    <h2 class="section-title">Fresh from the Terra marketplace</h2>
                 </div>
-                <div class="col-md-4 text-md-end">
-                    <a href="{{ config('terra.links.marketplace') }}" class="btn btn-outline-secondary px-4 py-2">
-                        View all properties <i class="bi bi-arrow-up-right ms-1"></i>
-                    </a>
-                </div>
+                <a href="{{ config('terra.links.marketplace') }}" class="link-arrow">View all properties</a>
             </div>
 
             <div class="row g-4">
@@ -26,25 +22,25 @@
                                     For {{ $property['purpose'] === 'rent' ? 'rent' : 'sale' }}
                                 </span>
                                 @if ($property['is_verified'])
-                                    <span class="property-verified" title="Verified by Terra"><i class="bi bi-patch-check-fill"></i></span>
+                                    <span class="property-verified" title="Verified by Terra"><i class="bi bi-patch-check-fill"></i> Verified</span>
                                 @endif
                             </div>
-                            <div class="p-3 p-lg-4">
+                            <div class="property-body">
                                 @if ($property['price'] !== null)
-                                    <p class="property-price mb-1">
+                                    <p class="property-price">
                                         {{ $property['currency'] }} {{ number_format($property['price']) }}
-                                        @if ($property['purpose'] === 'rent')<span class="small fw-normal text-body-secondary">/ month</span>@endif
+                                        @if ($property['purpose'] === 'rent')<span>/ month</span>@endif
                                     </p>
                                 @endif
                                 <h3 class="property-title">{{ $property['title'] }}</h3>
                                 @if ($property['location'])
-                                    <p class="small text-body-secondary mb-3"><i class="bi bi-geo-alt text-orange me-1"></i>{{ $property['location'] }}</p>
+                                    <p class="property-location">{{ $property['location'] }}</p>
                                 @endif
                                 <ul class="property-meta">
-                                    @if ($property['type'])<li><i class="bi bi-building"></i> {{ ucfirst($property['type']) }}</li>@endif
-                                    @if ($property['bedrooms'])<li><i class="bi bi-door-closed"></i> {{ $property['bedrooms'] }} bd</li>@endif
-                                    @if ($property['bathrooms'])<li><i class="bi bi-droplet"></i> {{ $property['bathrooms'] }} ba</li>@endif
-                                    @if ($property['area_sqm'])<li><i class="bi bi-arrows-angle-expand"></i> {{ number_format($property['area_sqm']) }} m²</li>@endif
+                                    @if ($property['bedrooms'])<li><strong>{{ $property['bedrooms'] }}</strong> Beds</li>@endif
+                                    @if ($property['bathrooms'])<li><strong>{{ $property['bathrooms'] }}</strong> Baths</li>@endif
+                                    @if ($property['area_sqm'])<li><strong>{{ number_format($property['area_sqm']) }}</strong> m²</li>@endif
+                                    @if ($property['type'] && ! ($property['bedrooms'] && $property['bathrooms'] && $property['area_sqm']))<li>{{ ucfirst($property['type']) }}</li>@endif
                                 </ul>
                             </div>
                         </a>

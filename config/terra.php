@@ -38,7 +38,7 @@ return [
         'timeout' => 3,                                     // seconds; keeps the home page fast if the API is slow
     ],
 
-    'logo' => env('TERRA_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo-wc.png'),
+    'logo' => env('TERRA_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo.png'),
 
     'contact' => [
         'address' => 'Kigali, Rwanda',
@@ -74,6 +74,9 @@ return [
         'about_story' => 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200',
         'faq_hero' => 'https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=2000',
         'contact_hero' => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2000',
+        'news_hero' => 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=2000',
+        'videos_hero' => 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=2000',
+        'cta' => 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=2000',
     ],
 
     'services' => [
@@ -88,6 +91,8 @@ return [
         [
             'number' => '02',
             'title' => 'Smart Rental Management',
+            'text' => 'Run buildings, units and tenants from one dashboard, from lease to rent collection and maintenance.',
+            'image' => 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1400',
             'bullets' => ['Buildings, units and tenants', 'Leases and rent collection', 'Payments and maintenance'],
             'link' => 'rent',
             'cta' => 'Open rental management',
@@ -103,18 +108,37 @@ return [
     ],
 
     /*
-    | Partner logos shown in the "Our partners" strip.
-    | Put logo files in public/images/partners/ (SVG or transparent PNG work best),
-    | and set 'url' to link the logo, or null for no link.
-    | The entries below are PLACEHOLDERS — replace them with real partners.
+    | "Explore by district" tiles on the home page. Each links to the
+    | marketplace search with the district name as the query.
     */
-    'partners' => [
-        ['name' => 'Partner 01', 'logo' => 'images/partners/partner-1.svg', 'url' => null],
-        ['name' => 'Partner 02', 'logo' => 'images/partners/partner-2.svg', 'url' => null],
-        ['name' => 'Partner 03', 'logo' => 'images/partners/partner-3.svg', 'url' => null],
-        ['name' => 'Partner 04', 'logo' => 'images/partners/partner-4.svg', 'url' => null],
-        ['name' => 'Partner 05', 'logo' => 'images/partners/partner-5.svg', 'url' => null],
-        ['name' => 'Partner 06', 'logo' => 'images/partners/partner-6.svg', 'url' => null],
+    // Real photos of each district, from Wikimedia Commons (resized, stored in
+    // public/images/districts). Their licences require the credit shown under
+    // the grid: keep 'credit' with the photo if you change it.
+    'districts' => [
+        ['name' => 'Gasabo', 'region' => 'Kigali City', 'image' => 'images/districts/gasabo.jpg',
+            'alt' => 'Aerial view of the Kigali Convention Centre',
+            'credit' => ['author' => 'Emmanuel Kwizera', 'license' => 'CC BY-SA 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg']],
+        ['name' => 'Kicukiro', 'region' => 'Kigali City', 'image' => 'images/districts/kicukiro.jpg',
+            'alt' => 'Road interchange at Kicukiro Centre',
+            'credit' => ['author' => 'Fikiri-jenly', 'license' => 'CC BY 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:Kicukiro_centre.jpg']],
+        ['name' => 'Nyarugenge', 'region' => 'Kigali City', 'image' => 'images/districts/nyarugenge.jpg',
+            'alt' => 'Central Kigali with Kigali City Tower',
+            'credit' => ['author' => 'Ferdinand IF99', 'license' => 'CC BY-SA 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:Kigali-Rwanda.jpg']],
+        ['name' => 'Bugesera', 'region' => 'Eastern Province', 'image' => 'images/districts/bugesera.jpg',
+            'alt' => 'Road to the Nyabarongo river in Bugesera',
+            'credit' => ['author' => 'Ericnkurunziza', 'license' => 'CC BY-SA 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:Bugesera_road_to_River_Nyabarongo_in_Rwanda.jpg']],
+        ['name' => 'Musanze', 'region' => 'Northern Province', 'image' => 'images/districts/musanze.jpg',
+            'alt' => 'Volcano above rooftops in Kinigi, Musanze',
+            'credit' => ['author' => 'Maxime Ishmax', 'license' => 'CC BY-SA 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:View_from_afar_the_Volcanoes_Park_in_Kinigi_sector,_Musanze_district,_Rwanda.jpg']],
+        ['name' => 'Rubavu', 'region' => 'Western Province', 'image' => 'images/districts/rubavu.jpg',
+            'alt' => 'Lake Kivu shore at Gisenyi, Rubavu',
+            'credit' => ['author' => 'Davyimage', 'license' => 'CC BY-SA 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:Gisenyi_view_at_kivu_lac_mountain.jpg']],
+        ['name' => 'Huye', 'region' => 'Southern Province', 'image' => 'images/districts/huye.jpg',
+            'alt' => 'University of Rwanda campus in Huye',
+            'credit' => ['author' => 'Chrisrwagasana', 'license' => 'CC BY-SA 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:University_of_Rwanda,Huye_campus_.jpg']],
+        ['name' => 'Rwamagana', 'region' => 'Eastern Province', 'image' => 'images/districts/rwamagana.jpg',
+            'alt' => 'Lake Muhazi in Rwamagana',
+            'credit' => ['author' => 'UWIMPUHWE Va', 'license' => 'CC BY 4.0', 'source' => 'https://commons.wikimedia.org/wiki/File:Lake_Muhazi_part_of_Rwamagana.jpg']],
     ],
 
     'why' => [
@@ -170,36 +194,17 @@ return [
             ['icon' => 'bi-chat-square-heart', 'title' => 'Free consultation', 'text' => 'Your first consultation with our team is free.'],
             ['icon' => 'bi-shield-lock', 'title' => 'Secure & transparent', 'text' => 'UPI verification for land, identity checks for agents and clear pricing.'],
         ],
-        'team' => [
-            ['name' => 'Florien Misago', 'role' => 'Managing Director', 'department' => 'Administration'],
-            ['name' => 'Joseph Manishimwe', 'role' => 'Operations Manager', 'department' => 'Operations'],
-            ['name' => 'Jacky Nyiraneza', 'role' => 'Accountant', 'department' => 'Administration'],
-            ['name' => 'Beatrice Uwihirwe', 'role' => 'Sales and Marketing', 'department' => 'Marketing & IT'],
-            ['name' => 'Charles Mutesa', 'role' => 'IT', 'department' => 'Marketing & IT'],
-        ],
     ],
 
     /*
-    | FAQ — grouped by category. The home page shows the items marked 'home'.
+    | FAQ categories. The questions themselves are managed in the admin
+    | dashboard (faqs table); each one belongs to one of these keys.
     */
     'faq_categories' => [
         'general' => ['title' => 'General', 'icon' => 'bi-info-circle'],
         'buying' => ['title' => 'Buying & renting', 'icon' => 'bi-house-door'],
         'rentals' => ['title' => 'Rental management', 'icon' => 'bi-building'],
         'support' => ['title' => 'Support', 'icon' => 'bi-headset'],
-    ],
-
-    'faqs' => [
-        ['category' => 'general', 'home' => true, 'q' => 'How do I list my property on Terra?', 'a' => 'Create an account, add your property details and photos, and our team reviews the listing before it appears on the marketplace.'],
-        ['category' => 'general', 'home' => true, 'q' => 'Which areas does Terra cover?', 'a' => 'All 30 districts of Rwanda, with the widest selection in Kigali.'],
-        ['category' => 'general', 'q' => 'Can I buy architectural designs on Terra?', 'a' => 'Yes. Our marketplace includes architectural designs alongside houses, apartments and land.'],
-        ['category' => 'buying', 'home' => true, 'q' => 'Do I need an agent to buy or rent?', 'a' => 'No. You can contact sellers directly. If you would like guidance, Terra Brokerage pairs you with an experienced agent.'],
-        ['category' => 'buying', 'q' => 'How are agents and listings verified?', 'a' => 'Our team reviews every listing before it goes live and screens agents, including identity checks. Land listings are checked against their UPI.'],
-        ['category' => 'buying', 'q' => 'Is the first consultation free?', 'a' => 'Yes. Your first consultation with a Terra consultant is free.'],
-        ['category' => 'rentals', 'home' => true, 'q' => 'Can I manage several buildings and tenants?', 'a' => 'Yes. Smart Rental Management covers buildings, units, tenants, leases, rent collection, payments and maintenance in one dashboard.'],
-        ['category' => 'rentals', 'q' => 'Where do I log in to rental management?', 'a' => 'Rental management runs at rent.terra.rw. Use the "Manage Rentals" link in the menu to open it.'],
-        ['category' => 'support', 'q' => 'How quickly will you reply?', 'a' => 'On WhatsApp we typically reply within minutes during working hours. Emails and contact-form messages are answered within 24 hours.'],
-        ['category' => 'support', 'q' => 'What are your working hours?', 'a' => 'Monday to Friday 9:00 AM – 6:00 PM and Saturday 10:00 AM – 2:00 PM. We are closed on Sundays.'],
     ],
 
 ];

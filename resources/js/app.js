@@ -1,10 +1,15 @@
 import './bootstrap';
 import * as bootstrap from 'bootstrap';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import { initAdmin } from './admin';
+import { initSiteMedia } from './site-media';
 
 window.bootstrap = bootstrap;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initAdmin(bootstrap);
+    initSiteMedia(bootstrap);
+
     // Re-open a modal after a failed submit (e.g. wrong password on account deletion)
     document.querySelectorAll('.modal[data-show-on-load]').forEach((el) =>
         bootstrap.Modal.getOrCreateInstance(el).show()
@@ -15,21 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => el.classList.add('d-none'), 2000)
     );
 
-    // Transparent navbar on the landing page that turns solid on scroll / when the menu opens
-    const nav = document.querySelector('.terra-navbar');
-    if (nav) {
-        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    // Header: transparent over the dark hero, solid once the page scrolls.
+    const header = document.querySelector('[data-site-header]');
+    if (header) {
+        const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
-
-        const collapse = document.getElementById('terraNav');
-        if (collapse) {
-            collapse.addEventListener('show.bs.collapse', () => nav.classList.add('menu-open'));
-            collapse.addEventListener('hidden.bs.collapse', () => nav.classList.remove('menu-open'));
-            collapse.querySelectorAll('a.nav-link[href^="#"]').forEach((a) =>
-                a.addEventListener('click', () => bootstrap.Collapse.getOrCreateInstance(collapse).hide())
-            );
-        }
     }
 
     // Reveal-on-scroll and animated stats
@@ -45,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 io.unobserve(e.target);
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     targets.forEach((el) => io.observe(el));
 
     const co = new IntersectionObserver((entries) => {

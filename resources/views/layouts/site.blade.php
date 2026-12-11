@@ -11,11 +11,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    @stack('head')
 
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
 </head>
-<body>
+<body class="site">
     <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary z-3" href="#main">Skip to content</a>
 
     @include('partials.site-nav')
@@ -25,6 +27,7 @@
     </main>
 
     @include('partials.site-footer')
+    @include('partials.video-modal')
 
     <a class="chat-fab btn rounded-pill d-flex align-items-center gap-2 px-3 py-2"
        href="{{ config('terra.contact.whatsapp') }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
