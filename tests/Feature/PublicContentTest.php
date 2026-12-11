@@ -159,4 +159,18 @@ class PublicContentTest extends TestCase
             ->assertSee('https://creativecommons.org/licenses/by-sa/4.0/', false)
             ->assertSee('https://creativecommons.org/licenses/by/4.0/', false);
     }
+
+    public function test_pages_use_the_terra_logo_as_favicon(): void
+    {
+        $this->assertGreaterThan(0, filesize(public_path('favicon.ico')));
+
+        foreach (['/', '/login'] as $uri) {
+            $this->get($uri)->assertOk()
+                ->assertSee('href="https://www.terra.rw/front/assets/img/logo/logo.png"', false)
+                ->assertSee('href="'.asset('apple-touch-icon.png').'"', false);
+        }
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get('/admin')->assertOk()->assertSee('href="https://www.terra.rw/front/assets/img/logo/logo.png"', false);
+    }
 }

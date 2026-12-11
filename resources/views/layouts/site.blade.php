@@ -7,7 +7,7 @@
 
     <title>@hasSection('title')@yield('title') | Terra @else Terra | Your Complete Real Estate Partner in Rwanda @endif</title>
     <meta name="description" content="@yield('description', "Terra is Rwanda's real estate ecosystem: a property marketplace, smart rental management and professional brokerage on one platform.")">
-    <link rel="icon" href="{{ config('terra.logo') }}">
+    @include('partials.favicons')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

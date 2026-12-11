@@ -38,7 +38,9 @@ return [
         'timeout' => 3,                                     // seconds; keeps the home page fast if the API is slow
     ],
 
-    'logo' => env('TERRA_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo.png'),
+    'logo' => env('TERRA_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo-wc.png'),
+    // Browser-tab icon. Set TERRA_FAV_LOGO_URL empty to use public/favicon.ico instead.
+    'fav-logo' => env('TERRA_FAV_LOGO_URL', 'https://www.terra.rw/front/assets/img/logo/logo.png'),
 
     'contact' => [
         'address' => 'Kigali, Rwanda',
@@ -193,6 +195,13 @@ return [
             ['icon' => 'bi-rulers', 'title' => 'Design marketplace', 'text' => 'Architectural designs available alongside property listings.'],
             ['icon' => 'bi-chat-square-heart', 'title' => 'Free consultation', 'text' => 'Your first consultation with our team is free.'],
             ['icon' => 'bi-shield-lock', 'title' => 'Secure & transparent', 'text' => 'UPI verification for land, identity checks for agents and clear pricing.'],
+        ],
+        'team' => [
+            ['name' => 'Florien Misago', 'role' => 'Managing Director', 'department' => 'Administration'],
+            ['name' => 'Joseph Manishimwe', 'role' => 'Operations Manager', 'department' => 'Operations'],
+            ['name' => 'Jacky Nyiraneza', 'role' => 'Accountant', 'department' => 'Administration'],
+            ['name' => 'Beatrice Uwihirwe', 'role' => 'Sales and Marketing', 'department' => 'Marketing & IT'],
+            ['name' => 'Charles Mutesa', 'role' => 'IT', 'department' => 'Marketing & IT'],
         ],
     ],
 

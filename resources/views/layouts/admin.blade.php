@@ -25,7 +25,7 @@
     <meta name="robots" content="noindex">
 
     <title>@yield('title', 'Overview') · Admin · {{ config('app.name', 'Terra') }}</title>
-    <link rel="icon" href="{{ config('terra.logo') }}">
+    @include('partials.favicons')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
