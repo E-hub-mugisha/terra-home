@@ -225,11 +225,16 @@
     background: var(--terra-navy-950); color: #fff;
     .section-title { color: #fff; }
     .section-head .link-arrow { color: #fff; border-color: rgba(255, 255, 255, .5); &:hover { color: var(--terra-orange); border-color: var(--terra-orange); } }
+    // Compact: heading, player and caption fit on one screen.
+    &.section { padding: 4.5rem 0; }
+    .section-head { margin-bottom: 2rem; }
 }
 .showcase-grid {
-    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; align-items: start;
-    &.is-single { grid-template-columns: minmax(0, 1fr); max-width: 980px; }
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem; align-items: start;
+    &.is-single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
 }
+// The player never grows taller than the screen leaves room for (heading + caption ≈ 19rem).
+.showcase-stage { width: 100%; max-width: max(26rem, calc((100svh - 19rem) * 16 / 9)); }
 
 .showcase-screen { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .showcase-poster {
@@ -248,9 +253,9 @@
     &:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 }
 .showcase-play-icon {
-    position: relative; width: 96px; height: 96px; border-radius: 50%;
+    position: relative; width: 76px; height: 76px; border-radius: 50%;
     display: grid; place-items: center; padding-left: .25rem;
-    font-size: 2.6rem; color: var(--terra-navy-950); background: #fff;
+    font-size: 2.1rem; color: var(--terra-navy-950); background: #fff;
     box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
     transition: transform .35s var(--terra-ease), background-color .25s, color .25s;
     &::after { // slow pulse ring
@@ -270,22 +275,22 @@
     .showcase-screen::after { opacity: 0; }
 }
 
-.showcase-caption { padding-top: 1.75rem; max-width: 62ch; }
+.showcase-caption { padding-top: 1.1rem; max-width: 62ch; }
 .showcase-label {
     display: inline-flex; gap: .6rem; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
     color: var(--terra-orange);
 }
 .showcase-count { color: rgba(255, 255, 255, .55); font-variant-numeric: tabular-nums; }
-.showcase-title { font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #fff; margin: .75rem 0 .6rem; }
-.showcase-text { font-size: .95rem; line-height: 1.7; color: rgba(255, 255, 255, .65); margin: 0; &[hidden] { display: none; } }
+.showcase-title { font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.3; color: #fff; margin: .5rem 0 .35rem; }
+.showcase-text { font-size: .88rem; line-height: 1.6; color: rgba(255, 255, 255, .65); margin: 0; &[hidden] { display: none; } }
 
 // Playlist
 .showcase-list { border-left: 1px solid rgba(255, 255, 255, .12); padding-left: 2rem; }
 .showcase-list-title { font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .55); margin: 0 0 .5rem; }
 .showcase-items { list-style: none; margin: 0; padding: 0; }
 .showcase-item {
-    display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 1rem; align-items: center;
-    width: 100%; padding: 1rem 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .1);
+    display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: .9rem; align-items: center;
+    width: 100%; padding: .7rem 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .1);
     background: none; color: rgba(255, 255, 255, .7); text-align: left; cursor: pointer;
     transition: color .2s;
     &:hover, &:focus-visible { color: #fff; }
